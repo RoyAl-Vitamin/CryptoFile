@@ -20,8 +20,8 @@ public class Pkcs11KeyStoreServiceTests {
     @DisplayName("Проверка доступности хранилища, получения по alias Ec256bits-ключа")
     void readEcKey_successfully() {
         // GIVEN
-        final String alias = "hsm-master-key";
-        final String password = "648219";
+        final var alias = "hsm-master-key";
+        final var password = "648219";
 
         // WHEN
         try {
@@ -43,8 +43,8 @@ public class Pkcs11KeyStoreServiceTests {
     @DisplayName("Проверка доступности хранилища, получения по alias Rsa2048-ключа")
     void readRsa2048Key_successfully() {
         // GIVEN
-        final String alias = "hsm-rsa-key";
-        final String password = "648219";
+        final var alias = "hsm-rsa-key";
+        final var password = "648219";
 
         // WHEN
         try {

@@ -1,6 +1,7 @@
 package vi.al.ro.service.cryptography;
 
 import lombok.extern.log4j.Log4j2;
+import org.jspecify.annotations.NonNull;
 import vi.al.ro.service.key.symmetric.SymmetricKeyService;
 import vi.al.ro.service.util.Base64Service;
 import vi.al.ro.service.util.BouncyCastleBase64Service;
@@ -24,13 +25,13 @@ public final class DesEcbPkcs5PaddingCryptographyService implements Cryptography
 
     private final SymmetricKeyService symmetricKeyService;
 
-    public DesEcbPkcs5PaddingCryptographyService(final SymmetricKeyService symmetricKeyService) {
+    public DesEcbPkcs5PaddingCryptographyService(@NonNull final SymmetricKeyService symmetricKeyService) {
         this.base64Service = new BouncyCastleBase64Service();
         this.symmetricKeyService = symmetricKeyService;
     }
 
     @Override
-    public Void encryptFile(File inFile, File outFile) throws IOException {
+    public Void encryptFile(@NonNull final File inFile, @NonNull final File outFile) throws IOException {
         Cipher cipher = getCipher();
         Key key = symmetricKeyService.getKey();
         try {
@@ -54,7 +55,7 @@ public final class DesEcbPkcs5PaddingCryptographyService implements Cryptography
     }
 
     @Override
-    public String encryptString(String src) {
+    public @NonNull String encryptString(@NonNull final String src) {
         Cipher cipher = getCipher();
         Key key = symmetricKeyService.getKey();
         try {
@@ -77,7 +78,7 @@ public final class DesEcbPkcs5PaddingCryptographyService implements Cryptography
     }
 
     @Override
-    public Void decryptFile(File inFile, File outFile) throws IOException {
+    public Void decryptFile(@NonNull final File inFile, @NonNull final File outFile) throws IOException {
         Cipher cipher = getCipher();
         Key key = symmetricKeyService.getKey();
         try {
@@ -101,7 +102,7 @@ public final class DesEcbPkcs5PaddingCryptographyService implements Cryptography
     }
 
     @Override
-    public String decryptString(String src) {
+    public @NonNull String decryptString(@NonNull final String src) {
         Cipher cipher = getCipher();
         Key key = symmetricKeyService.getKey();
         try {

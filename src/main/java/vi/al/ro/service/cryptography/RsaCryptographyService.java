@@ -2,6 +2,7 @@ package vi.al.ro.service.cryptography;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
+import org.jspecify.annotations.NonNull;
 import vi.al.ro.service.key.asymmetric.AsymmetricKeyService;
 import vi.al.ro.service.util.Base64Service;
 import vi.al.ro.service.util.BouncyCastleBase64Service;
@@ -27,7 +28,7 @@ public final class RsaCryptographyService implements CryptographyService {
     private final AsymmetricKeyService asymmetricKeyStoreService;
 
     @Override
-    public Void encryptFile(File inFile, File outFile) throws IOException {
+    public Void encryptFile(@NonNull final File inFile, @NonNull final File outFile) throws IOException {
         Cipher cipher = null;
         try {
             cipher = Cipher.getInstance("RSA");
@@ -50,7 +51,7 @@ public final class RsaCryptographyService implements CryptographyService {
     }
 
     @Override
-    public String encryptString(String src) {
+    public @NonNull String encryptString(@NonNull final String src) {
         try {
             byte[] raw = encrypt(asymmetricKeyStoreService.getPublicKey(), src.getBytes(StandardCharsets.UTF_8));
             byte[] encodedByteArray = base64Service.encode(raw);
@@ -63,7 +64,7 @@ public final class RsaCryptographyService implements CryptographyService {
     }
 
     @Override
-    public Void decryptFile(File inFile, File outFile) throws IOException {
+    public Void decryptFile(@NonNull final File inFile, @NonNull final File outFile) throws IOException {
         Cipher cipher = null;
         try {
             cipher = Cipher.getInstance("RSA");
@@ -86,7 +87,7 @@ public final class RsaCryptographyService implements CryptographyService {
     }
 
     @Override
-    public String decryptString(String src) {
+    public @NonNull String decryptString(@NonNull final String src) {
         try {
             byte[] decodedByteArray = base64Service.decode(src.getBytes(StandardCharsets.UTF_8));
             byte[] raw = decrypt(asymmetricKeyStoreService.getPrivateKey(), decodedByteArray);

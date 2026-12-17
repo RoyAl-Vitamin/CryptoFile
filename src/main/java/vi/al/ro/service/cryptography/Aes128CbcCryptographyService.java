@@ -8,6 +8,7 @@ import org.bouncycastle.cms.jcajce.JceKeyTransEnvelopedRecipient;
 import org.bouncycastle.cms.jcajce.JceKeyTransRecipient;
 import org.bouncycastle.cms.jcajce.JceKeyTransRecipientInfoGenerator;
 import org.bouncycastle.operator.OutputEncryptor;
+import org.jspecify.annotations.NonNull;
 import vi.al.ro.service.key.asymmetric.AsymmetricKeyService;
 import vi.al.ro.service.util.Base64Service;
 import vi.al.ro.service.util.BouncyCastleBase64Service;
@@ -27,7 +28,7 @@ public final class Aes128CbcCryptographyService implements CryptographyService {
     private final AsymmetricKeyService asymmetricKeyStoreService;
 
     @Override
-    public Void encryptFile(File inFile, File outFile) throws IOException {
+    public Void encryptFile(@NonNull final File inFile, @NonNull final File outFile) throws IOException {
         CMSEnvelopedDataGenerator cmsEnvelopedDataGenerator = new CMSEnvelopedDataGenerator();
 
         try (InputStream is = new FileInputStream(inFile);
@@ -47,7 +48,7 @@ public final class Aes128CbcCryptographyService implements CryptographyService {
     }
 
     @Override
-    public String encryptString(String src) {
+    public @NonNull String encryptString(@NonNull final String src) {
         CMSEnvelopedDataGenerator cmsEnvelopedDataGenerator = new CMSEnvelopedDataGenerator();
 
         try {
@@ -67,7 +68,7 @@ public final class Aes128CbcCryptographyService implements CryptographyService {
     }
 
     @Override
-    public Void decryptFile(File inFile, File outFile) throws IOException {
+    public Void decryptFile(@NonNull final File inFile, @NonNull final File outFile) throws IOException {
         try (InputStream is = new FileInputStream(inFile);
              OutputStream os = new FileOutputStream(outFile);) {
             CMSEnvelopedData envelopedData = new CMSEnvelopedData(is.readAllBytes());
@@ -85,7 +86,7 @@ public final class Aes128CbcCryptographyService implements CryptographyService {
     }
 
     @Override
-    public String decryptString(String src) {
+    public @NonNull String decryptString(@NonNull final String src) {
         try {
             byte[] byteArray = src.getBytes(StandardCharsets.UTF_8);
             byte[] decodedByteArray = base64Service.decode(byteArray);

@@ -4,6 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import lombok.Getter;
 import lombok.extern.log4j.Log4j2;
+import org.jspecify.annotations.NonNull;
 import vi.al.ro.service.key.symmetric.SymmetricKeyService;
 import vi.al.ro.service.util.Base64Service;
 import vi.al.ro.service.util.BouncyCastleBase64Service;
@@ -30,14 +31,14 @@ public class DesEcbPkcs5PaddingCryptographyTaskService implements CryptographyAn
     @Getter
     private final ThreadLocal<StringProperty> message;
 
-    public DesEcbPkcs5PaddingCryptographyTaskService(final SymmetricKeyService symmetricKeyService) {
+    public DesEcbPkcs5PaddingCryptographyTaskService(@NonNull final SymmetricKeyService symmetricKeyService) {
         this.base64Service = new BouncyCastleBase64Service();
         this.symmetricKeyService = symmetricKeyService;
         this.message = ThreadLocal.withInitial(() -> new SimpleStringProperty(this, ""));
     }
 
     @Override
-    public Void encryptFile(File inFile, File outFile) throws IOException {
+    public Void encryptFile(@NonNull final File inFile, @NonNull final File outFile) throws IOException {
         Cipher cipher = getCipher();
         Key key = symmetricKeyService.getKey();
         try {
@@ -66,7 +67,7 @@ public class DesEcbPkcs5PaddingCryptographyTaskService implements CryptographyAn
     }
 
     @Override
-    public String encryptString(String src) {
+    public @NonNull String encryptString(@NonNull final String src) {
         Cipher cipher = getCipher();
         Key key = symmetricKeyService.getKey();
         try {
@@ -89,7 +90,7 @@ public class DesEcbPkcs5PaddingCryptographyTaskService implements CryptographyAn
     }
 
     @Override
-    public Void decryptFile(File inFile, File outFile) throws IOException {
+    public Void decryptFile(@NonNull final File inFile, @NonNull final File outFile) throws IOException {
         Cipher cipher = getCipher();
         Key key = symmetricKeyService.getKey();
         try {
@@ -118,7 +119,7 @@ public class DesEcbPkcs5PaddingCryptographyTaskService implements CryptographyAn
     }
 
     @Override
-    public String decryptString(String src) {
+    public @NonNull String decryptString(@NonNull final String src) {
         Cipher cipher = getCipher();
         Key key = symmetricKeyService.getKey();
         try {
@@ -144,7 +145,7 @@ public class DesEcbPkcs5PaddingCryptographyTaskService implements CryptographyAn
         message.get().set(value);
     }
 
-    private Cipher getCipher() {
+    private @NonNull Cipher getCipher() {
         Cipher cipher = null;
         try {
             cipher = Cipher.getInstance("DES/ECB/PKCS5Padding");

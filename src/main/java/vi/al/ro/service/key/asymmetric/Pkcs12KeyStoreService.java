@@ -1,6 +1,7 @@
 package vi.al.ro.service.key.asymmetric;
 
 import lombok.Getter;
+import org.jspecify.annotations.NonNull;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -20,7 +21,7 @@ public final class Pkcs12KeyStoreService implements AsymmetricKeyService {
 
     private final PublicKey publicKey;
 
-    public Pkcs12KeyStoreService(final String alias, final String password, final File keyStoreFile) throws CertificateException, IOException, NoSuchAlgorithmException, KeyStoreException, UnrecoverableKeyException {
+    public Pkcs12KeyStoreService(@NonNull final String alias, @NonNull final String password, @NonNull final File keyStoreFile) throws CertificateException, IOException, NoSuchAlgorithmException, KeyStoreException, UnrecoverableKeyException {
         KeyStore store;
         try (InputStream stream = new FileInputStream(keyStoreFile)) {
             store = KeyStore.getInstance("PKCS12");
